@@ -50,6 +50,8 @@ jobs:
     name: Upload wheels to PyPI
     runs-on: ubuntu-latest
     needs: build
+    permissions:
+      id-token: write  # required for trusted publishing
 
     steps:
     - name: Download artifacts
@@ -60,19 +62,15 @@ jobs:
         mv -v */*.tar.gz .
         rmdir ubuntu-*
     - name: Publish to TestPyPI
-      uses: pypa/gh-action-pypi-publish@v1.5.0
+      uses: pypa/gh-action-pypi-publish@release/v1
       with:
-        user: __token__
-        password: ${{ secrets.TEST_PYPI_API_TOKEN }}
-        repository_url: https://test.pypi.org/legacy/
+        repository-url: https://test.pypi.org/legacy/
         verbose: true
-        print_hash: true
-        packages_dir: "."
+        print-hash: true
+        packages-dir: "."
     - name: Publish to PyPI
-      uses: pypa/gh-action-pypi-publish@v1.5.0
+      uses: pypa/gh-action-pypi-publish@release/v1
       with:
-        user: __token__
-        password: ${{ secrets.PYPI_API_TOKEN }}
         verbose: true
-        print_hash: true
-        packages_dir: "."
+        print-hash: true
+        packages-dir: "."
