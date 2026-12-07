@@ -21,6 +21,23 @@ class TestTransfer:
         assert transferred_df.iloc[3]['Modified sequence'] == 'DS(Phospho (STY))DS(Phospho (STY))WDADAFSVEDPVRK'
 
 
+@pytest.mark.parametrize('ambiguity_decision', ['majority', 'keep_all'])
+def test_transfer_fills_missing_mass(ambiguity_decision):
+    # donor and acceptor scans without detected precursor (MaxQuant type MSMS): Charge 0 and Mass NaN in msmsScans.txt
+    seq, mod = 'DSDSWDADAFSVEDPVRK', 'DS(Phospho (STY))DS(Phospho (STY))WDADAFSVEDPVRK'
+    df = pd.DataFrame({
+        'clusterID': [1, 1], 'Sequence': [seq, np.nan], 'Modified sequence': [mod, np.nan],
+        'Phospho (STY) Probabilities': ['DS(1)DS(1)WDADAFSVEDPVRK', np.nan], 'Modifications': ['2 Phospho (STY)', np.nan],
+        'Proteins': ['P1', np.nan], 'Gene Names': ['G1', np.nan], 'Protein Names': ['N1', np.nan],
+        'Charge': [2, np.nan], 'm/z': [1100.4000, 1100.4050], 'Mass': [np.nan, np.nan],
+        'Missed cleavages': [0, np.nan], 'Length': [18, np.nan], 'PEP': [0.001, np.nan], 'Reverse': [np.nan, np.nan],
+    })
+    transferred_df = transfer.transfer(df, ambiguity_decision=ambiguity_decision)
+    donor_mass, transferred_mass = transferred_df['Mass']
+    assert donor_mass == pytest.approx(2198.785447)
+    assert transferred_mass == pytest.approx(donor_mass, rel=10e-6)
+
+
 def test_get_modified_sequence_annotation():
     test1 = ['SSS(Phospho (STY))PPPRK', 'SS(Phospho (STY))SPPPRK', 'SSS(Phospho (STY))PPPRK', 'SS(Phospho (STY))SPPPRK']
     test1_psp_format = ['SSsPPPRK', 'SsSPPPRK', 'SSsPPPRK', 'SsSPPPRK']

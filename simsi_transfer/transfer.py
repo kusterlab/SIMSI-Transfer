@@ -14,6 +14,7 @@ logger = logging.getLogger(__name__)
 
 PHOSPHO_REGEX = re.compile(r'([STY])\(Phospho \(STY\)\)')
 PROBABILITY_REGEX = re.compile(r'\((\d(?:\.?\d+)?)\)')
+PROTON_MASS = 1.00727646688
 
 
 def transfer(summary_df, max_pep=False, mask=False, ambiguity_decision='majority', overwrite=False):
@@ -117,6 +118,12 @@ def transfer(summary_df, max_pep=False, mask=False, ambiguity_decision='majority
         subset = list(agg_funcs.keys())
         summary_df = summary_df.explode(subset)
         summary_df.loc[summary_df['Reverse'] == 'nan', 'Reverse'] = np.nan
+
+    # restore numeric dtypes lost by the object cast and explode above; Int8 since unidentified scans have no charge
+    summary_df = summary_df.astype({'Charge': 'Int8', 'm/z': 'float32', 'Mass': 'float32'})
+
+    # msmsScans.txt has no Mass for scans without a detected precursor (Charge 0); compute it from the PSM's charge
+    summary_df['Mass'] = summary_df['Mass'].fillna((summary_df['m/z'] - PROTON_MASS) * summary_df['Charge'])
 
     return summary_df
 
