@@ -1,3 +1,6 @@
+Unreleased
+- Require Python >=3.9 (pyarrow 19.0.1 dropped 3.8)
+
 v0.8.0
 - Fixed read_allpeptides_txt() to be fine with NaNs in min and max scan number
 - Bumped pyarrow version to 19.0.1

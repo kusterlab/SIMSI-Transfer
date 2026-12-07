@@ -15,7 +15,7 @@ include = [
 #build = "build.py" # this creates platform and python version specific packages when running poetry build. Not necessary here since we do not have compiled code, e.g. cython
 
 [tool.poetry.dependencies]
-python = "^3.8"
+python = "^3.9"
 numpy = ">=1.18.1"
 pandas = ">=1.4.0"
 pyteomics = "^4.5.3"

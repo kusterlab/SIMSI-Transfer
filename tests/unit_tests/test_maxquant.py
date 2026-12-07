@@ -29,5 +29,5 @@ def test_fill_missing_min_max_scans(allpeptides_df, msms_df):
         'Raw file': ['file1', 'file2', 'file3', 'file4', 'file5'],
         'Min scan number': [1, 2, 1, 1, 5],
         'Max scan number': [101, 112, 103, 114, 105]
-    })
+    }).astype({'Min scan number': 'int32', 'Max scan number': 'int32'})
     pd.testing.assert_frame_equal(result, expected)
