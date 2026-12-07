@@ -1,4 +1,5 @@
 Unreleased
+- Replace the PyQt GUI by a Tauri GUI (gui/gui.json, built with matthewthe/tauri-cli-gui), released as a Windows installer instead of a zip; the GUI runs a PyInstaller build of the command line tool
 - Replace bundled MaRaCluster binaries by the maracluster PyPI package (v1.5.1)
 - Require Python >=3.9 (pyarrow 19.0.1 dropped 3.8)
 

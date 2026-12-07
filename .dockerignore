@@ -4,6 +4,6 @@ __pycache__
 .pytest_cache
 admin
 dist
-gui_tools
+gui
 htmlcov
 tests
