@@ -187,6 +187,13 @@ def extract_and_correct_reporters(
                 end_idx = int(np.searchsorted(mz, upp))
                 row[f"raw_TMT{c + 1}"] = intensity[start_idx:end_idx].sum()
             rows.append(row)
+
+    if not rows:
+        raise ValueError(
+            f"No MS{extraction_level} spectra found in {mzml_file.name}, "
+            f"check if --tmt_ms_level matches the acquisition method of this raw file."
+        )
+
     fileframe = pd.DataFrame(rows, columns=dfcol)
     fileframe["raw_file"] = mzml_file.name
 
