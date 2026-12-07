@@ -1,13 +1,15 @@
 # -*- mode: python ; coding: utf-8 -*-
 
 
+from PyInstaller.utils.hooks import collect_data_files
+
 block_cipher = None
 
 
 a = Analysis(['gui.py'],
              pathex=[],
              binaries=[],
-             datas=[('simsi_transfer/utils', 'simsi_transfer/utils'), ('./pyproject.toml', '.')],
+             datas=[('simsi_transfer/utils', 'simsi_transfer/utils'), ('./pyproject.toml', '.')] + collect_data_files('maracluster_launcher'),
              hiddenimports=['lxml._elementpath'],
              hookspath=[],
              hooksconfig={},

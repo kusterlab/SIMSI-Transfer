@@ -25,6 +25,8 @@ pyqt5 = {version = "5.15.7", optional = true}
 pyqt5-qt5 = {version = "5.15.2", optional = true}
 pyarrow = "19.0.1"
 tqdm = "^4.66.1"
+# wheels only exist for these platforms; elsewhere a maracluster on the PATH is used
+maracluster = {version = "^1.5.1", markers = "(sys_platform == 'linux' and platform_machine == 'x86_64') or (sys_platform == 'win32' and platform_machine == 'AMD64') or (sys_platform == 'darwin' and platform_machine == 'arm64')"}
 
 [tool.poetry.dev-dependencies]
 pytest = "^6.2.4"

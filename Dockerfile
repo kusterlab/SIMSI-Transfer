@@ -31,14 +31,6 @@ ADD poetry.lock /root/poetry.lock
 RUN poetry install
 
 
-# install maracluster
-RUN ZIP=ubuntu.tar.gz && \
-    wget https://github.com/statisticalbiotechnology/maracluster/releases/download/rel-1-01-1/$ZIP -O /tmp/$ZIP && \
-    tar xvzf /tmp/$ZIP && \
-    chmod -R 755 /tmp/* && \
-    dpkg -i maracluster-v1-01-linux-amd64.deb && \
-    rm /tmp/$ZIP
-
 RUN pip install memory_profiler
 
 ADD simsi_transfer/ /root/simsi_transfer

@@ -1,5 +1,5 @@
 from sys import platform
-import subprocess
+import shutil
 import logging
 from typing import List
 from pathlib import Path
@@ -107,16 +107,30 @@ def run_maracluster(maracluster_cmd: str, num_threads: int = 1):
     Runs maracluster on a list of mzML files
     """
     num_threads_string = f"OMP_NUM_THREADS={num_threads}"
-    if "win" in platform:
+    if platform.startswith("win"):  # not `"win" in platform`: that also matches "darwin"
         num_threads_string = f"set OMP_NUM_THREADS={num_threads} &&"
-        
-    exec_path = Path(__file__).parent.absolute() # get path of parent directory of current file
-    exec_bin = f"{exec_path}/utils/maracluster/linux64/maracluster"
-    if "win" in platform:
-        exec_bin = f"{exec_path}\\utils\\maracluster\\win64\\maracluster"
-        
+
+    exec_bin = get_maracluster_executable()
     cluster_command = f'{num_threads_string} "{exec_bin}" {maracluster_cmd} 2>&1'
     process = subprocess.run(cluster_command)
+
+
+def get_maracluster_executable() -> str:
+    """
+    Returns the maracluster binary from the maracluster PyPI package, or, on platforms
+    without a wheel, a maracluster installed by the user and available on the PATH.
+    """
+    try:
+        import maracluster_launcher
+        return maracluster_launcher.executable()
+    except ImportError:
+        exec_bin = shutil.which("maracluster")
+        if exec_bin is None:
+            raise RuntimeError(
+                "MaRaCluster not found. Install it with `pip install maracluster` or, if no "
+                "wheel exists for your platform, from https://github.com/statisticalbiotechnology/maracluster "
+                "and make sure the maracluster executable is on your PATH.")
+        return exec_bin
 
 
 def create_batch_file(maracluster_folder: Path, mzml_files: List[Path]):

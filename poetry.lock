@@ -283,6 +283,18 @@ htmlsoup = ["BeautifulSoup4"]
 source = ["Cython (==0.29.37)"]
 
 [[package]]
+name = "maracluster"
+version = "1.5.1"
+description = "MaRaCluster: fragment rarity metric for clustering fragment spectra in shotgun proteomics (command line program)"
+optional = false
+python-versions = ">=3.8"
+files = [
+    {file = "maracluster-1.5.1-py3-none-macosx_11_0_arm64.whl", hash = "sha256:aadd8986b1c7967697ca059ac464e92dcee48217c63a0a16d81a70e8d3c636f4"},
+    {file = "maracluster-1.5.1-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:a1ee019d6ea7681ed4eec48b6a54f550db1641b5ea994f677e8afb716d89f4c1"},
+    {file = "maracluster-1.5.1-py3-none-win_amd64.whl", hash = "sha256:1e3b857665370d76264591fc01d166e9475f5f5ede0903643a3f4095b57abceb"},
+]
+
+[[package]]
 name = "numpy"
 version = "2.0.2"
 description = "Fundamental package for array computing in Python"
@@ -753,4 +765,4 @@ gui = ["pyqt5", "pyqt5-qt5"]
 [metadata]
 lock-version = "2.0"
 python-versions = "^3.9"
-content-hash = "6f7b49260c780bbd53293b259d0dbfce71078efeb9bc6cc3c6e1b133c37d61ce"
+content-hash = "7ba5cb81d565904904f18a7501bb8bed6410f0d0db6df3d48e7cb6957ae0766f"
