@@ -31,13 +31,7 @@ For reference, the original SIMSI-Transfer results (v0.1.0) for this dataset can
 
 ## Running SIMSI-Transfer using the GUI
 
-On Windows, you can download the `SIMSI-Transfer_GUI_windows.zip` from the latest release, unzip it and open `SIMSI-Transfer.exe` to start the GUI (no installation necessary).
-
-Alternatively, on all platforms, first install SIMSI-Transfer as explained below. Then install `PyQt5` (`pip install PyQt5`) and run:
-
-```shell
-python gui.py
-```
+On Windows, download the installer `simsi-transfer-gui_<version>_x64-setup.exe` from the latest release and run it; this installs SIMSI-Transfer with its GUI. The GUI ([tauri-cli-gui](https://github.com/MatthewThe/tauri-cli-gui), configured by `gui/gui.json`) builds the command line of the tool and shows its output. *Save parameters…* writes that command line to a file, so a run can be repeated from the command line.
 
 ## Running SIMSI-Transfer from the command line
 
