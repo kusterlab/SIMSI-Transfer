@@ -157,40 +157,37 @@ def extract_and_correct_reporters(
         return
 
     logger.info("Performing extraction for " + mzml_file.name)
-    fileframe = pd.DataFrame(columns=dfcol)
-
+    rows = []
     seen_scan_ids = set()
     with mzml.read(str(mzml_file)) as reader:
-        for i, item in enumerate(reader):
+        for item in reader:
             if item["ms level"] != extraction_level:
                 continue
 
-            scanseries = pd.Series(index=dfcol, dtype="float32")
-
             if extraction_level == 2:
-                scanseries["scanID"] = int(re.search(r"scan=(\d+)", item["id"])[1])
+                scan_id = int(re.search(r"scan=(\d+)", item["id"])[1])
             else:
                 # supposed to find parent MS2 spectrum for MS3 by looking into precursorList/precursor/spectrumRef
-                scanseries["scanID"] = int(re.search(
+                scan_id = int(re.search(
                     r"scan=(\d+)", item["precursorList"]["precursor"][0]["spectrumRef"]
                 )[1])
 
-            if scanseries["scanID"] in seen_scan_ids:
+            if scan_id in seen_scan_ids:
                 logger.warning(
-                    f"Found duplicate MS3 spectrum for MS2 spectrum with scan number {scanseries['scanID']} in {mzml_file}, known bug in ThermoRawFileParser..."
+                    f"Found duplicate MS3 spectrum for MS2 spectrum with scan number {scan_id} in {mzml_file}, known bug in ThermoRawFileParser..."
                 )
                 continue
-            seen_scan_ids.add(scanseries["scanID"])
+            seen_scan_ids.add(scan_id)
 
             mz = np.array(item["m/z array"])
             intensity = np.array(item["intensity array"])
+            row = {"scanID": scan_id}
             for c, (low, upp) in enumerate(zip(tmt_lower, tmt_upper)):
                 start_idx = int(np.searchsorted(mz, low))
                 end_idx = int(np.searchsorted(mz, upp))
-                scanseries[f"raw_TMT{c + 1}"] = intensity[start_idx:end_idx].sum()
-            fileframe = pd.concat(
-                [fileframe, scanseries.to_frame().T], ignore_index=True
-            )
+                row[f"raw_TMT{c + 1}"] = intensity[start_idx:end_idx].sum()
+            rows.append(row)
+    fileframe = pd.DataFrame(rows, columns=dfcol)
     fileframe["raw_file"] = mzml_file.name
 
     fileframe = fileframe.astype(convert_dict)
